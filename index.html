@@ -22,6 +22,7 @@ function add(){const l=D.lab.find(x=>x.n==$('#lab').value),m=+$('#m').value,a=$(
 let dl={},net=m;
 if(l.c){const c=m*D.pct/100;net=m-c;if(a=='Gozem'){dl.Gozem=m-c}else{dl[a]=m;dl.Gozem=-c}}
 else dl[a]=l.t=='in'?m:-m;
+for(const k in dl){if(k!='Gozem'&&D.acc[k]+dl[k]<0){alert('Solde '+k+' insuffisant');return}}
 for(const k in dl)D.acc[k]+=dl[k];
 D.ops.unshift({ts:Date.now(),n:l.n,t:l.t,m:net,a,dl});$('#m').value='';S()}
 function del(i){const o=D.ops[i];for(const k in o.dl)D.acc[k]-=o.dl[k];D.ops.splice(i,1);S()}
