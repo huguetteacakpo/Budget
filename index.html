@@ -1,18 +1,47 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Budget</title>
 <link rel="manifest" href="manifest.json">
-<style>body{font-family:sans-serif;margin:0;padding:12px;background:#f4f6f8}h2{margin:16px 0 6px}.c{background:#fff;border-radius:10px;padding:10px;margin:6px 0}input,select,button{font-size:16px;padding:8px;margin:3px 0;width:100%;box-sizing:border-box}button{background:#1a7f37;color:#fff;border:0;border-radius:8px}.r{display:flex;justify-content:space-between}#al{background:#ffe9a8;padding:8px;border-radius:8px;display:none}.x{background:#c33;width:auto;padding:2px 8px}
-.prof{display:flex;align-items:center;gap:12px}.prof img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#ccc}.prof .t{flex:1}.prof input{margin:0}
-.dette{border-left:8px solid #1a7f37}.dette.rouge{border-left-color:#c33;background:#fff0f0}.bar{background:#ddd;border-radius:6px;height:10px;margin:6px 0}.bar i{display:block;height:10px;border-radius:6px;background:#1a7f37}.dette.rouge .bar i{background:#c33}.rouge .st{color:#c33}.vert .st{color:#1a7f37}.btn2{width:auto;padding:6px 12px;margin-right:6px}.gris{background:#777}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f766e;--g2:#14b8a6;--bg:#f1f5f9;--tx:#0f172a;--mu:#64748b;--rd:#dc2626;--gn:#16a34a;--bd:#e2e8f0}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;margin:0;background:var(--bg);color:var(--tx);padding-bottom:40px}
+.top{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;padding:20px 16px 56px;border-radius:0 0 24px 24px}
+.prof{display:flex;align-items:center;gap:14px}
+.prof img{width:62px;height:62px;border-radius:50%;object-fit:cover;background:#5eead4;border:3px solid rgba(255,255,255,.6)}
+.prof input{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.4);color:#fff;font-size:18px;font-weight:600;padding:4px 0;margin:0;width:100%}
+.prof input::placeholder{color:rgba(255,255,255,.7)}
+.prof small{opacity:.8;font-size:12px}
+main{padding:0 14px;margin-top:-36px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:22px 4px 8px;font-weight:600}
+.c{background:#fff;border-radius:16px;padding:14px;margin:8px 0;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+input,select,button{font-family:inherit;font-size:16px;padding:12px;margin:4px 0;width:100%;border-radius:12px;border:1px solid var(--bd);background:#fff;color:var(--tx)}
+button{background:var(--g);color:#fff;border:0;font-weight:600;cursor:pointer}
+button:active{background:#115e59}
+.r{display:flex;justify-content:space-between;align-items:center}
+.solde b{font-size:14px;color:var(--mu);font-weight:500}.solde span{font-weight:700;font-size:17px}
+#al{background:#fef3c7;color:#92400e;padding:12px;border-radius:14px;display:none;margin:10px 0;font-weight:500}
+.x{background:#fee2e2;color:var(--rd);width:auto;padding:6px 12px;margin:0}
+.dette{border-left:6px solid var(--gn)}.dette.rouge{border-left-color:var(--rd);background:#fff7f7}
+.dette h3{margin:0 0 4px;font-size:17px}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.rouge .badge{background:#fee2e2;color:var(--rd)}.vert .badge{background:#dcfce7;color:var(--gn)}
+.bar{background:#e2e8f0;border-radius:99px;height:10px;margin:10px 0;overflow:hidden}
+.bar i{display:block;height:10px;border-radius:99px;background:var(--gn)}.rouge .bar i{background:var(--rd)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;margin:8px 0}
+.grid div span{display:block;color:var(--mu);font-size:12px}
+.grid div b{font-size:15px}
+.btn2{width:auto;padding:9px 14px;margin:4px 6px 0 0;font-size:14px}.gris{background:#64748b}
+small{color:var(--mu)}
+</style></head><body>
+<div class="top"><div class="prof"><label><img id="ph" alt=""><input id="pf" type="file" accept="image/*" style="display:none" onchange="setPhoto(this)"></label><div style="flex:1"><input id="nom" placeholder="Votre nom" onchange="D.nom=this.value;S()"><small>Touchez la photo pour la changer</small></div></div></div>
+<main>
 <div id="al"></div>
-<div class="c prof"><label><img id="ph" alt=""><input id="pf" type="file" accept="image/*" style="display:none" onchange="setPhoto(this)"></label><div class="t"><input id="nom" placeholder="Votre nom" onchange="D.nom=this.value;S()"><small>Touchez la photo pour la changer</small></div></div>
 <h2>Soldes</h2><div id="acc"></div>
 <h2>Nouvelle opération</h2><div class="c">
 <select id="lab"></select><input id="m" type="number" placeholder="Montant">
 <select id="a"></select><small id="hint"></small>
 <button onclick="add()">Enregistrer</button></div>
-<h2>Nouveau libellé</h2><div class="c"><input id="ln" placeholder="Nom">
-<select id="lt"><option value="in">Entrée</option><option value="out">Sortie</option></select>
-<button onclick="addLab()">Ajouter le libellé</button></div>
 <h2>Dettes et charges</h2><div id="det"></div>
 <div class="c"><b>Nouvelle dette ou charge</b>
 <input id="dn" placeholder="Nom (ex : Véhicule)">
@@ -20,11 +49,79 @@
 <input id="dm" type="number" placeholder="Montant par paiement">
 <select id="df"><option value="s">Chaque semaine</option><option value="m">Chaque mois</option><option value="a">Chaque année</option></select>
 <select id="dp"><option>Espèces</option><option>MTN</option><option>Moov</option><option>Banque</option></select>
-Nombre de paiements déjà faits<input id="dk" type="number" value="0">
-Date du dernier paiement<input id="dd" type="date">
+<small>Paiements déjà faits</small><input id="dk" type="number" value="0">
+<small>Date du dernier paiement</small><input id="dd" type="date">
 <button onclick="addDet()">Ajouter la dette</button></div>
 <h2>Bilan</h2><div class="c"><select id="p" onchange="draw()"><option value="d">Aujourd'hui</option><option value="w">7 derniers jours</option><option value="m">Ce mois</option></select><div id="bil"></div></div>
 <h2>Opérations</h2><div id="ops"></div>
-<h2>Réglages</h2><div class="c">Commission Gozem %<input id="pct" type="number" onchange="D.pct=+this.value;S()">
-Heure du bilan<input id="h" type="time" onchange="D.h=this.value;S()">
+<h2>Nouveau libellé</h2><div class="c"><input id="ln" placeholder="Nom">
+<select id="lt"><option value="in">Entrée</option><option value="out">Sortie</option></select>
+<button onclick="addLab()">Ajouter le libellé</button></div>
+<h2>Réglages</h2><div class="c"><small>Commission Gozem %</small><input id="pct" type="number" onchange="D.pct=+this.value;S()">
+<small>Heure du bilan</small><input id="h" type="time" onchange="D.h=this.value;S()">
 <button onclick="addRap()">Ajouter un rappel mensuel</button></div>
+</main>
+<script>
+let D=JSON.parse(localStorage.d||'null')||{acc:{Espèces:0,MTN:0,Moov:0,Banque:0,Gozem:0},lab:[{n:'Course',t:'in',c:1},{n:'Essence',t:'out'},{n:'Nourriture',t:'out'},{n:'Loyer',t:'out'},{n:'Électricité',t:'out'}],ops:[],rap:[{n:'Loyer',j:30},{n:'Électricité',j:28}],h:'22:00',pct:20};
+D.det=D.det||[];D.nom=D.nom||'';D.photo=D.photo||'';
+if(!D.lab.find(x=>x.n=='Dette/charge'))D.lab.push({n:'Dette/charge',t:'out'});
+const $=s=>document.querySelector(s),f=n=>Math.round(n).toLocaleString('fr-FR');
+function S(){localStorage.d=JSON.stringify(D);draw()}
+function setPhoto(inp){const file=inp.files[0];if(!file)return;const r=new FileReader();r.onload=e=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);D.photo=c.toDataURL('image/jpeg',.8);S()};im.src=e.target.result};r.readAsDataURL(file)}
+function add(){const l=D.lab.find(x=>x.n==$('#lab').value),m=+$('#m').value,a=$('#a').value;if(!m)return;
+let dl={},net=m;
+if(l.c){const c=m*D.pct/100;net=m-c;if(a=='Gozem'){dl.Gozem=m-c}else{dl[a]=m;dl.Gozem=-c}}
+else dl[a]=l.t=='in'?m:-m;
+for(const k in dl){if(k!='Gozem'&&D.acc[k]+dl[k]<0){alert('Solde '+k+' insuffisant');return}}
+for(const k in dl)D.acc[k]+=dl[k];
+D.ops.unshift({ts:Date.now(),n:l.n,t:l.t,m:net,a,dl});$('#m').value='';S()}
+function del(i){const o=D.ops[i];for(const k in o.dl)D.acc[k]-=o.dl[k];D.ops.splice(i,1);S()}
+function addLab(){const n=$('#ln').value.trim();if(n){D.lab.push({n,t:$('#lt').value});$('#ln').value='';S()}}
+function addRap(){const n=prompt('Nom du rappel');const j=+prompt('Jour du mois (1 à 28)');if(n&&j){D.rap.push({n,j});S()}}
+function setSolde(k){const v=prompt('Solde de '+k,D.acc[k]);if(v!==null&&v!==''){D.acc[k]=+v;S()}}
+function addDet(){const n=$('#dn').value.trim(),t=+$('#dt').value,m=+$('#dm').value;if(!n||!t||!m)return;
+const dd=$('#dd').value||new Date().toISOString().slice(0,10);
+D.det.push({n,t,m,fr:$('#df').value,mode:$('#dp').value,k:+$('#dk').value||0,last:dd,debut:dd});
+$('#dn').value=$('#dt').value=$('#dm').value='';S()}
+function pas(){}
+function pasJ(fr){return fr=='s'?7:fr=='m'?30.4375:365.25}
+function etat(d){const nt=Math.ceil(d.t/d.m),reste=Math.max(d.t-d.k*d.m,0),restants=Math.max(nt-d.k,0);
+const jours=Math.floor((Date.now()-new Date(d.last+'T00:00:00').getTime())/864e5);
+const dus=Math.max(Math.floor(jours/pasJ(d.fr)),0);
+const retard=Math.min(dus,restants);
+const prochain=new Date(new Date(d.last+'T00:00:00').getTime()+pasJ(d.fr)*864e5*(retard>0?1:1));
+return{nt,reste,restants,retard,montantRetard:retard*d.m,prochain,paye:d.k*d.m,pct:Math.min(100,Math.round(d.k*d.m/d.t*100))}}
+function payer(i){const d=D.det[i],m=prompt('Montant payé (par défaut '+d.m+')',d.m);if(m===null)return;const mt=+m||d.m;
+const nb=Math.max(1,Math.round(mt/d.m)),a=d.mode;
+if(a!='Gozem'&&D.acc[a]!==undefined&&D.acc[a]-mt<0){alert('Solde '+a+' insuffisant');return}
+if(D.acc[a]!==undefined)D.acc[a]-=mt;
+d.k+=nb;d.last=new Date(new Date(d.last+'T00:00:00').getTime()+pasJ(d.fr)*864e5*nb).toISOString().slice(0,10);
+D.ops.unshift({ts:Date.now(),n:'Dette/charge : '+d.n,t:'out',m:mt,a,dl:{[a]:-mt}});S()}
+function supDet(i){if(confirm('Supprimer cette dette ?')){D.det.splice(i,1);S()}}
+function draw(){
+$('#ph').src=D.photo||'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="62" height="62"><rect width="62" height="62" fill="%235eead4"/><text x="31" y="40" font-size="28" text-anchor="middle">+</text></svg>';
+$('#nom').value=D.nom;
+$('#acc').innerHTML=Object.keys(D.acc).map(k=>`<div class="c r solde" onclick="setSolde('${k}')"><b>${k}</b><span>${f(D.acc[k])} F</span></div>`).join('');
+$('#lab').innerHTML=D.lab.map(l=>`<option>${l.n}</option>`).join('');
+$('#a').innerHTML=Object.keys(D.acc).map(k=>`<option>${k}</option>`).join('');
+$('#hint').textContent="Pour une course : choisissez comment le client a payé (Gozem = paiement par l'appli).";
+$('#pct').value=D.pct;$('#h').value=D.h;
+const unite={s:'semaine',m:'mois',a:'an'};
+$('#det').innerHTML=D.det.map((d,i)=>{const e=etat(d),rouge=e.retard>0;
+return`<div class="c dette ${rouge?'rouge':'vert'}"><div class="r"><h3>${d.n}</h3><span class="badge">${rouge?e.retard+' en retard':'À jour'}</span></div>
+<small>${f(d.m)} F par ${unite[d.fr]} · ${d.mode}</small>
+<div class="bar"><i style="width:${e.pct}%"></i></div>
+<div class="grid"><div><span>Déjà payé</span><b>${f(e.paye)} F</b></div><div><span>Reste à payer</span><b>${f(e.reste)} F</b></div>
+<div><span>Tranches payées</span><b>${d.k} sur ${e.nt}</b></div><div><span>Tranches restantes</span><b>${e.restants}</b></div>
+<div><span>Retard accumulé</span><b style="color:${rouge?'var(--rd)':'var(--gn)'}">${f(e.montantRetard)} F</b></div><div><span>Prochaine échéance</span><b>${e.prochain.toLocaleDateString('fr-FR')}</b></div></div>
+<button class="btn2" onclick="payer(${i})">Enregistrer un paiement</button><button class="btn2 gris" onclick="supDet(${i})">Supprimer</button></div>`}).join('')||'<div class="c"><small>Aucune dette pour le moment.</small></div>';
+const now=new Date(),p=$('#p').value,st=p=='d'?new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime():p=='w'?Date.now()-6048e5:new Date(now.getFullYear(),now.getMonth(),1).getTime();
+const L=D.ops.filter(o=>o.ts>=st),e=L.filter(o=>o.t=='in').reduce((s,o)=>s+o.m,0),s=L.filter(o=>o.t=='out').reduce((s,o)=>s+o.m,0);
+$('#bil').innerHTML=`<div class="grid"><div><span>Entrées nettes</span><b>${f(e)} F</b></div><div><span>Sorties</span><b>${f(s)} F</b></div><div><span>Résultat</span><b style="color:${e-s>=0?'var(--gn)':'var(--rd)'}">${f(e-s)} F</b></div></div>`;
+$('#ops').innerHTML=D.ops.slice(0,30).map((o,i)=>`<div class="c r"><span>${new Date(o.ts).toLocaleDateString('fr-FR')} · ${o.n} (${o.a})<br><b style="color:${o.t=='in'?'var(--gn)':'var(--rd)'}">${o.t=='in'?'+':'-'}${f(o.m)} F</b></span><button class="x" onclick="del(${i})">X</button></div>`).join('');
+let al=[];const j=now.getDate();D.rap.forEach(r=>{if(r.j-j>=0&&r.j-j<=3)al.push(r.n+' dans '+(r.j-j)+' jour(s)')});
+D.det.forEach(d=>{const e=etat(d);if(e.retard>0)al.push('Retard : '+d.n+', '+e.retard+' paiement(s), '+f(e.montantRetard)+' F');else if(d.fr=='s'||true){const dj=Math.ceil((e.prochain-now)/864e5);if(dj>=0&&dj<=2)al.push('Paiement '+d.n+' dans '+dj+' jour(s)')}});
+const [hh,mm]=D.h.split(':');if(now.getHours()*60+now.getMinutes()>=+hh*60+ +mm)al.push("C'est l'heure du bilan du soir");
+$('#al').style.display=al.length?'block':'none';$('#al').innerHTML=al.join('<br>')}
+draw();
+</script></body></html>
