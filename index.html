@@ -6,26 +6,21 @@
 body.p-bleu{--g:#1d4ed8;--g2:#60a5fa}body.p-violet{--g:#6d28d9;--g2:#a78bfa}body.p-orange{--g:#c2410c;--g2:#fb923c}body.p-sombre{--g:#0f172a;--g2:#475569}
 :root{--g:#0f766e;--g2:#14b8a6;--bg:#f1f5f9;--tx:#0f172a;--mu:#64748b;--rd:#dc2626;--gn:#16a34a;--bd:#e2e8f0}
 *{box-sizing:border-box}
-body{font-family:Inter,system-ui,sans-serif;margin:0;background:var(--bg);color:var(--tx);padding-bottom:40px}
+body{font-family:Inter,system-ui,sans-serif;margin:0;background:var(--bg);color:var(--tx);padding-bottom:100px}
+#err{display:none;background:#fee2e2;color:#991b1b;padding:10px;font-size:13px}
 .top{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:20px 16px 56px;border-radius:0 0 24px 24px}
 .prof{display:flex;align-items:center;gap:14px}
 .prof img{width:62px;height:62px;border-radius:50%;object-fit:cover;background:#5eead4;border:3px solid rgba(255,255,255,.6)}
-.prof input{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.4);color:#fff;font-size:18px;font-weight:600;padding:4px 0;margin:0;width:100%}
+.prof input{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.4);color:#fff;font-size:18px;font-weight:600;padding:4px 0;margin:0;width:100%;border-radius:0}
 .prof input::placeholder{color:rgba(255,255,255,.7)}
-.prof small{opacity:.8;font-size:12px}
+.top small{color:rgba(255,255,255,.85);font-size:12px}
+.pbtn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);border:0;padding:0;margin:0;font-size:20px}
 main{padding:0 14px;margin-top:-36px}
 h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:22px 4px 8px;font-weight:600}
 .c{background:#fff;border-radius:16px;padding:14px;margin:8px 0;box-shadow:0 1px 3px rgba(15,23,42,.08)}
 input,select,button{font-family:inherit;font-size:16px;padding:12px;margin:4px 0;width:100%;border-radius:12px;border:1px solid var(--bd);background:#fff;color:var(--tx)}
 button{background:var(--g);color:#fff;border:0;font-weight:600;cursor:pointer}
 button:active{opacity:.85}
-.rings{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px}.ring{flex:0 0 auto;width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:0 4px 10px rgba(15,23,42,.18);border:4px solid rgba(255,255,255,.7);cursor:pointer}.ring small{color:rgba(255,255,255,.9);font-size:11px;font-weight:500}.ring b{font-size:14px}.rr{background:#dc2626}.rj{background:#eab308}.rv1{background:#65a30d}.rv2{background:#15803d}
-.fab{position:fixed;right:18px;bottom:22px;width:58px;height:58px;border-radius:50%;background:var(--g);color:#fff;font-size:32px;line-height:1;padding:0;margin:0;box-shadow:0 6px 16px rgba(15,23,42,.3);z-index:20}
-.ov{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:30;align-items:flex-end;justify-content:center}.ov.on{display:flex}
-.md{background:var(--bg);width:100%;max-width:520px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:16px}
-.x2{background:#e2e8f0;color:var(--tx);width:auto;padding:6px 14px;margin:0 0 8px;float:right}
-.pbtn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);border:0;padding:0;margin:0;font-size:20px}
-.goal .bar i{background:var(--g)}.goal.ok .bar i{background:var(--gn)}.pal{display:flex;gap:10px;margin:8px 0}.pal span{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--bd);cursor:pointer}
 .r{display:flex;justify-content:space-between;align-items:center}
 .solde b{font-size:14px;color:var(--mu);font-weight:500}.solde span{font-weight:700;font-size:17px}
 #al{background:#fef3c7;color:#92400e;padding:12px;border-radius:14px;display:none;margin:10px 0;font-weight:500}
@@ -41,7 +36,21 @@ button:active{opacity:.85}
 .grid div b{font-size:15px}
 .btn2{width:auto;padding:9px 14px;margin:4px 6px 0 0;font-size:14px}.gris{background:#64748b}
 small{color:var(--mu)}
+.rings{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}
+.ring{flex:0 0 auto;width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:0 4px 10px rgba(15,23,42,.18);border:4px solid rgba(255,255,255,.7);cursor:pointer}
+.ring small{color:rgba(255,255,255,.9);font-size:11px;font-weight:500}.ring b{font-size:14px}
+.rr{background:#dc2626}.rj{background:#eab308}.rv1{background:#65a30d}.rv2{background:#15803d}
+.goal .bar i{background:var(--g)}.goal.ok .bar i{background:var(--gn)}
+.pal{display:flex;gap:10px;margin:8px 0}
+.pal span{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--bd);cursor:pointer}
+.fab{position:fixed;right:18px;bottom:22px;width:58px;height:58px;border-radius:50%;background:var(--g);color:#fff;font-size:32px;line-height:1;padding:0;margin:0;box-shadow:0 6px 16px rgba(15,23,42,.3);z-index:20}
+.ov{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(15,23,42,.5);z-index:30;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.md{background:var(--bg);width:100%;max-width:520px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:16px}
+.x2{background:#e2e8f0;color:var(--tx);width:auto;padding:6px 14px;margin:0 0 8px;float:right}
 </style></head><body>
+<div id="err"></div>
+<script>window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.display='block';e.textContent='Erreur : '+m+' (ligne '+l+')'}</script>
 <div class="top"><div class="prof"><label><img id="ph" alt=""><input id="pf" type="file" accept="image/*" style="display:none" onchange="setPhoto(this)"></label><div style="flex:1"><input id="nom" placeholder="Votre nom" onchange="D.nom=this.value;S()"><small>Touchez la photo pour la changer</small></div><button class="pbtn" onclick="palM()">🎨</button></div></div>
 <main>
 <div class="rings" id="rings"></div>
@@ -73,33 +82,22 @@ small{color:var(--mu)}
 <small>Heure du bilan</small><input id="h" type="time" onchange="D.h=this.value;S()">
 <small>Pop-up à l'ouverture</small><select id="auto" onchange="D.auto=this.value=='1';S()"><option value="1">Oui</option><option value="0">Non</option></select>
 <small>Objectif de gain par jour (F)</small><input id="obj" type="number" onchange="D.obj=+this.value;S()">
-<button onclick="addRap()">Ajouter un rappel mensuel</button>
-<small>Couleurs</small><div class="pal"><span style="background:#0f766e" onclick="pal('')"></span><span style="background:#1d4ed8" onclick="pal('p-bleu')"></span><span style="background:#6d28d9" onclick="pal('p-violet')"></span><span style="background:#c2410c" onclick="pal('p-orange')"></span><span style="background:#0f172a" onclick="pal('p-sombre')"></span></div></div>
+<button onclick="addRap()">Ajouter un rappel mensuel</button></div>
 </main>
 <button class="fab" onclick="menu()">+</button>
 <div class="ov" id="ov" onclick="if(event.target==this)closeM()"><div class="md" id="md"></div></div>
 <script>
-let D=JSON.parse(localStorage.d||'null')||{acc:{Espèces:0,MTN:0,Moov:0,Banque:0,Gozem:0},lab:[{n:'Course',t:'in',c:1},{n:'Essence',t:'out'},{n:'Nourriture',t:'out'},{n:'Loyer',t:'out'},{n:'Électricité',t:'out'}],ops:[],rap:[{n:'Loyer',j:30},{n:'Électricité',j:28}],h:'22:00',pct:20};
-D.det=D.det||[];D.nom=D.nom||'';D.photo=D.photo||'';D.obj=D.obj||0;D.pal=D.pal||'';D.col=D.col||'';D.auto=D.auto!==false;let cur=null,home={};D.v=D.v||{km:0,kmV:0,kmE:0,iV:5000,iE:10000,essence:''};
-function vSet(k,msg){const v=prompt(msg,D.v[k]);if(v!==null&&v!==''){D.v[k]=+v;S()}}
-function transfer(){const a=$('#tf').value,b=$('#tt').value,m=+$('#tm').value,fe=+$('#tfee').value||0;
-if(!m||a==b){alert('Choisissez deux comptes différents et un montant');return}
-if(D.acc[a]<m+fe){alert('Solde '+a+' insuffisant');return}
-D.acc[a]-=m;D.acc[b]+=m;D.ops.unshift({ts:Date.now(),n:'Transfert '+a+' → '+b,t:'t',m,a,dl:{[a]:-m,[b]:m}});
-if(fe){D.acc[a]-=fe;D.ops.unshift({ts:Date.now(),n:'Frais de transfert '+a+' → '+b,t:'out',m:fe,a,dl:{[a]:-fe}})}
-$('#tm').value=$('#tfee').value='';S()}
-function openF(id){closeM();const el=$('#'+id);home[id]=[el.parentNode,el.nextSibling];$('#md').innerHTML='<button class="x2" onclick="closeM()">Fermer ✕</button>';$('#md').appendChild(el);$('#ov').classList.add('on');cur=id}
-function closeM(){if(cur){const el=$('#'+cur),h=home[cur];h[0].insertBefore(el,h[1]);cur=null}$('#ov').classList.remove('on')}
-function menu(){closeM();$('#md').innerHTML=`<h3 style="margin:0 0 10px">Qu'est-ce que vous voulez saisir ?</h3><button onclick="openF('fOp')">Nouvelle opération</button><button onclick="openF('fTr')">Transfert entre comptes</button><button onclick="openF('fDe')">Nouvelle dette ou charge</button><button onclick="openF('fLb')">Nouveau libellé</button><button class="gris" onclick="closeM()">Fermer</button>`;$('#ov').classList.add('on')}
-function palM(){closeM();$('#md').innerHTML=`<h3 style="margin:0 0 10px">Choisir les couleurs</h3><div class="pal"><span style="background:#0f766e" onclick="pal('')"></span><span style="background:#1d4ed8" onclick="pal('p-bleu')"></span><span style="background:#6d28d9" onclick="pal('p-violet')"></span><span style="background:#c2410c" onclick="pal('p-orange')"></span><span style="background:#0f172a" onclick="pal('p-sombre')"></span></div><small>Ou une couleur de votre choix</small><input type="color" value="${D.col||'#0f766e'}" onchange="D.col=this.value;D.pal='';S()"><button class="gris" onclick="closeM()">Fermer</button>`;$('#ov').classList.add('on')}
-function vEss(){D.v.essence=new Date().toISOString().slice(0,10);S()}
-function cls(v){return v<5000?'rr':v<20000?'rj':v<50000?'rv1':'rv2'}
-function pal(p){D.pal=p;D.col='';S()}
+let D=null;try{D=JSON.parse(localStorage.d||'null')}catch(e){D=null}
+D=D||{acc:{Espèces:0,MTN:0,Moov:0,Banque:0,Gozem:0},lab:[{n:'Course',t:'in',c:1},{n:'Essence',t:'out'},{n:'Nourriture',t:'out'},{n:'Loyer',t:'out'},{n:'Électricité',t:'out'}],ops:[],rap:[{n:'Loyer',j:30},{n:'Électricité',j:28}],h:'22:00',pct:20};
+D.det=D.det||[];D.nom=D.nom||'';D.photo=D.photo||'';D.obj=D.obj||0;D.pal=D.pal||'';D.col=D.col||'';D.auto=D.auto!==false;
+D.v=D.v||{km:0,kmV:0,kmE:0,iV:5000,iE:10000,essence:''};
 if(!D.lab.find(x=>x.n=='Dette/charge'))D.lab.push({n:'Dette/charge',t:'out'});
+let cur=null,home={};
 const $=s=>document.querySelector(s),f=n=>Math.round(n).toLocaleString('fr-FR');
+const PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="62" height="62"><rect width="62" height="62" fill="#5eead4"/><text x="31" y="40" font-size="28" text-anchor="middle">+</text></svg>');
 function S(){localStorage.d=JSON.stringify(D);closeM();draw()}
 function setPhoto(inp){const file=inp.files[0];if(!file)return;const r=new FileReader();r.onload=e=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);D.photo=c.toDataURL('image/jpeg',.8);S()};im.src=e.target.result};r.readAsDataURL(file)}
-function add(){const l=D.lab.find(x=>x.n==$('#lab').value),m=+$('#m').value,a=$('#a').value;if(!m)return;
+function add(){const l=D.lab.find(x=>x.n==$('#lab').value),m=+$('#m').value,a=$('#a').value;if(!m||!l)return;
 let dl={},net=m;
 if(l.c){const c=m*D.pct/100;net=m-c;if(a=='Gozem'){dl.Gozem=m-c}else{dl[a]=m;dl.Gozem=-c}}
 else dl[a]=l.t=='in'?m:-m;
@@ -110,39 +108,55 @@ function del(i){const o=D.ops[i];for(const k in o.dl)D.acc[k]-=o.dl[k];D.ops.spl
 function addLab(){const n=$('#ln').value.trim();if(n){D.lab.push({n,t:$('#lt').value});$('#ln').value='';S()}}
 function addRap(){const n=prompt('Nom du rappel');const j=+prompt('Jour du mois (1 à 28)');if(n&&j){D.rap.push({n,j});S()}}
 function setSolde(k){const v=prompt('Solde de '+k,D.acc[k]);if(v!==null&&v!==''){D.acc[k]=+v;S()}}
+function transfer(){const a=$('#tf').value,b=$('#tt').value,m=+$('#tm').value,fe=+$('#tfee').value||0;
+if(!m||a==b){alert('Choisissez deux comptes différents et un montant');return}
+if(D.acc[a]<m+fe){alert('Solde '+a+' insuffisant');return}
+D.acc[a]-=m;D.acc[b]+=m;D.ops.unshift({ts:Date.now(),n:'Transfert '+a+' → '+b,t:'t',m,a,dl:{[a]:-m,[b]:m}});
+if(fe){D.acc[a]-=fe;D.ops.unshift({ts:Date.now(),n:'Frais de transfert '+a+' → '+b,t:'out',m:fe,a,dl:{[a]:-fe}})}
+$('#tm').value=$('#tfee').value='';S()}
 function addDet(){const n=$('#dn').value.trim(),t=+$('#dt').value,m=+$('#dm').value;if(!n||!t||!m)return;
 const dd=$('#dd').value||new Date().toISOString().slice(0,10);
 D.det.push({n,t,m,fr:$('#df').value,mode:$('#dp').value,k:+$('#dk').value||0,last:dd,debut:dd});
 $('#dn').value=$('#dt').value=$('#dm').value='';S()}
-function pas(){}
 function pasJ(fr){return fr=='s'?7:fr=='m'?30.4375:365.25}
 function etat(d){const nt=Math.ceil(d.t/d.m),reste=Math.max(d.t-d.k*d.m,0),restants=Math.max(nt-d.k,0);
-const jours=Math.floor((Date.now()-new Date(d.last+'T00:00:00').getTime())/864e5);
+const t0=new Date(d.last+'T00:00:00').getTime();
+const jours=Math.floor((Date.now()-t0)/864e5);
 const dus=Math.max(Math.floor(jours/pasJ(d.fr)),0);
 const retard=Math.min(dus,restants);
-const prochain=new Date(new Date(d.last+'T00:00:00').getTime()+pasJ(d.fr)*864e5*(retard>0?1:1));
+const prochain=new Date(t0+pasJ(d.fr)*864e5*(dus+1));
 return{nt,reste,restants,retard,montantRetard:retard*d.m,prochain,paye:d.k*d.m,pct:Math.min(100,Math.round(d.k*d.m/d.t*100))}}
 function payer(i){const d=D.det[i],m=prompt('Montant payé (par défaut '+d.m+')',d.m);if(m===null)return;const mt=+m||d.m;
 const nb=Math.max(1,Math.round(mt/d.m)),a=d.mode;
-if(a!='Gozem'&&D.acc[a]!==undefined&&D.acc[a]-mt<0){alert('Solde '+a+' insuffisant');return}
+if(D.acc[a]!==undefined&&D.acc[a]-mt<0){alert('Solde '+a+' insuffisant');return}
 if(D.acc[a]!==undefined)D.acc[a]-=mt;
 d.k+=nb;d.last=new Date(new Date(d.last+'T00:00:00').getTime()+pasJ(d.fr)*864e5*nb).toISOString().slice(0,10);
 D.ops.unshift({ts:Date.now(),n:'Dette/charge : '+d.n,t:'out',m:mt,a,dl:{[a]:-mt}});S()}
 function supDet(i){if(confirm('Supprimer cette dette ?')){D.det.splice(i,1);S()}}
+function vSet(k,msg){const v=prompt(msg,D.v[k]);if(v!==null&&v!==''){D.v[k]=+v;S()}}
+function vEss(){D.v.essence=new Date().toISOString().slice(0,10);S()}
+function cls(v){return v<5000?'rr':v<20000?'rj':v<50000?'rv1':'rv2'}
+function pal(p){D.pal=p;D.col='';S()}
+function openF(id){closeM();const el=$('#'+id);home[id]=[el.parentNode,el.nextSibling];$('#md').innerHTML='<button class="x2" onclick="closeM()">Fermer ✕</button>';$('#md').appendChild(el);$('#ov').classList.add('on');cur=id}
+function closeM(){if(cur){const el=$('#'+cur),h=home[cur];h[0].insertBefore(el,h[1]);cur=null}$('#ov').classList.remove('on')}
+function menu(){closeM();$('#md').innerHTML=`<h3 style="margin:0 0 10px">Qu'est-ce que vous voulez saisir ?</h3><button onclick="openF('fOp')">Nouvelle opération</button><button onclick="openF('fTr')">Transfert entre comptes</button><button onclick="openF('fDe')">Nouvelle dette ou charge</button><button onclick="openF('fLb')">Nouveau libellé</button><button class="gris" onclick="closeM()">Fermer</button>`;$('#ov').classList.add('on')}
+function palM(){closeM();$('#md').innerHTML=`<h3 style="margin:0 0 10px">Choisir les couleurs</h3><div class="pal"><span style="background:#0f766e" onclick="pal('')"></span><span style="background:#1d4ed8" onclick="pal('p-bleu')"></span><span style="background:#6d28d9" onclick="pal('p-violet')"></span><span style="background:#c2410c" onclick="pal('p-orange')"></span><span style="background:#0f172a" onclick="pal('p-sombre')"></span></div><small>Ou une couleur de votre choix</small><input type="color" value="${D.col||'#0f766e'}" onchange="D.col=this.value;D.pal='';S()"><button class="gris" onclick="closeM()">Fermer</button>`;$('#ov').classList.add('on')}
 function draw(){
-$('#ph').src=D.photo||'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="62" height="62"><rect width="62" height="62" fill="%235eead4"/><text x="31" y="40" font-size="28" text-anchor="middle">+</text></svg>';
-$('#nom').value=D.nom;document.body.className=D.pal;if(D.col){document.body.style.setProperty('--g',D.col);document.body.style.setProperty('--g2',D.col)}else{document.body.style.removeProperty('--g');document.body.style.removeProperty('--g2')}$('#auto').value=D.auto?'1':'0';
+$('#ph').src=D.photo||PH;
+$('#nom').value=D.nom;
+document.body.className=D.pal;
+if(D.col){document.body.style.setProperty('--g',D.col);document.body.style.setProperty('--g2',D.col)}else{document.body.style.removeProperty('--g');document.body.style.removeProperty('--g2')}
+$('#auto').value=D.auto?'1':'0';
 if(!$('#tf').options.length){const o=Object.keys(D.acc).map(k=>`<option>${k}</option>`).join('');$('#tf').innerHTML=o;$('#tt').innerHTML=o;$('#tt').selectedIndex=1}
 $('#rings').innerHTML=Object.keys(D.acc).map(k=>`<div class="ring ${cls(D.acc[k])}" onclick="setSolde('${k}')"><small>${k}</small><b>${f(D.acc[k])}</b><small>F</small></div>`).join('');
-const V=D.v,rV=V.iV-(V.km-V.kmV),rE=V.iE-(V.km-V.kmE),jE=V.essence?Math.floor((Date.now()-new Date(V.essence+'T00:00:00'))/864e5):null;
-const ch=(t,r)=>`<div class="r"><span>${t}</span><b style="color:${r<=0?'var(--rd)':r<500?'#ca8a04':'var(--gn)'}">${r<=0?'À faire ('+f(-r)+' km de retard)':'dans '+f(r)+' km'}</b></div>`;
-$('#veh').innerHTML=`<div class="r"><b>Kilométrage</b><span>${f(V.km)} km</span></div><button class="btn2" onclick="vSet('km','Kilométrage actuel')">Mettre à jour le km</button>`+
-`<hr style="border:0;border-top:1px solid var(--bd);margin:10px 0">`+ch('Vidange',rV)+`<button class="btn2" onclick="vSet('kmV','Km à la dernière vidange')">Dernière vidange</button><button class="btn2 gris" onclick="vSet('iV','Intervalle de vidange (km)')">Intervalle</button>`+
-`<hr style="border:0;border-top:1px solid var(--bd);margin:10px 0">`+ch('Entretien',rE)+`<button class="btn2" onclick="vSet('kmE','Km au dernier entretien')">Dernier entretien</button><button class="btn2 gris" onclick="vSet('iE','Intervalle entretien (km)')">Intervalle</button>`+
-`<hr style="border:0;border-top:1px solid var(--bd);margin:10px 0"><div class="r"><span>Dernier plein d'essence</span><b>${jE===null?'non noté':jE===0?'aujourd\'hui':'il y a '+jE+' jour(s)'}</b></div><button class="btn2" onclick="vEss()">J'ai fait le plein</button>`;$('#obj').value=D.obj||'';
+$('#obj').value=D.obj||'';
 const td=new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()).getTime(),gain=D.ops.filter(o=>o.ts>=td&&o.t=='in').reduce((s,o)=>s+o.m,0),pg=D.obj?Math.min(100,Math.round(gain/D.obj*100)):0;
 $('#goal').className='c goal'+(D.obj&&gain>=D.obj?' ok':'');
 $('#goal').innerHTML=D.obj?`<div class="r"><b>${f(gain)} F sur ${f(D.obj)} F</b><span>${pg}%</span></div><div class="bar"><i style="width:${pg}%"></i></div><small>${gain>=D.obj?'Objectif atteint, bravo !':'Il reste '+f(D.obj-gain)+' F pour atteindre l\'objectif'}</small>`:'<small>Fixez un objectif dans les réglages.</small>';
+const V=D.v,rV=V.iV-(V.km-V.kmV),rE=V.iE-(V.km-V.kmE),jE=V.essence?Math.floor((Date.now()-new Date(V.essence+'T00:00:00'))/864e5):null;
+const ch=(t,r)=>`<div class="r"><span>${t}</span><b style="color:${r<=0?'var(--rd)':r<500?'#ca8a04':'var(--gn)'}">${r<=0?'À faire ('+f(-r)+' km de retard)':'dans '+f(r)+' km'}</b></div>`;
+const hr='<hr style="border:0;border-top:1px solid var(--bd);margin:10px 0">';
+$('#veh').innerHTML=`<div class="r"><b>Kilométrage</b><span>${f(V.km)} km</span></div><button class="btn2" onclick="vSet('km','Kilométrage actuel')">Mettre à jour le km</button>`+hr+ch('Vidange',rV)+`<button class="btn2" onclick="vSet('kmV','Km à la dernière vidange')">Dernière vidange</button><button class="btn2 gris" onclick="vSet('iV','Intervalle de vidange (km)')">Intervalle</button>`+hr+ch('Entretien',rE)+`<button class="btn2" onclick="vSet('kmE','Km au dernier entretien')">Dernier entretien</button><button class="btn2 gris" onclick="vSet('iE','Intervalle entretien (km)')">Intervalle</button>`+hr+`<div class="r"><span>Dernier plein d'essence</span><b>${jE===null?'non noté':jE===0?'aujourd\'hui':'il y a '+jE+' jour(s)'}</b></div><button class="btn2" onclick="vEss()">J'ai fait le plein</button>`;
 $('#acc').innerHTML=Object.keys(D.acc).map(k=>`<div class="c r solde" onclick="setSolde('${k}')"><b>${k}</b><span>${f(D.acc[k])} F</span></div>`).join('');
 $('#lab').innerHTML=D.lab.map(l=>`<option>${l.n}</option>`).join('');
 $('#a').innerHTML=Object.keys(D.acc).map(k=>`<option>${k}</option>`).join('');
@@ -162,9 +176,13 @@ const L=D.ops.filter(o=>o.ts>=st),e=L.filter(o=>o.t=='in').reduce((s,o)=>s+o.m,0
 $('#bil').innerHTML=`<div class="grid"><div><span>Entrées nettes</span><b>${f(e)} F</b></div><div><span>Sorties</span><b>${f(s)} F</b></div><div><span>Résultat</span><b style="color:${e-s>=0?'var(--gn)':'var(--rd)'}">${f(e-s)} F</b></div></div>`;
 $('#ops').innerHTML=D.ops.slice(0,30).map((o,i)=>`<div class="c r"><span>${new Date(o.ts).toLocaleDateString('fr-FR')} · ${o.n} (${o.a})<br><b style="color:${o.t=='in'?'var(--gn)':o.t=='t'?'var(--mu)':'var(--rd)'}">${o.t=='in'?'+':o.t=='t'?'⇄ ':'-'}${f(o.m)} F</b></span><button class="x" onclick="del(${i})">X</button></div>`).join('');
 let al=[];const j=now.getDate();D.rap.forEach(r=>{if(r.j-j>=0&&r.j-j<=3)al.push(r.n+' dans '+(r.j-j)+' jour(s)')});
-D.det.forEach(d=>{const e=etat(d);if(e.retard>0)al.push('Retard : '+d.n+', '+e.retard+' paiement(s), '+f(e.montantRetard)+' F');else if(d.fr=='s'||true){const dj=Math.ceil((e.prochain-now)/864e5);if(dj>=0&&dj<=2)al.push('Paiement '+d.n+' dans '+dj+' jour(s)')}});
-if(rV<=300)al.push('Vidange '+(rV<=0?'à faire maintenant':'dans '+f(rV)+' km'));if(rE<=300)al.push('Entretien '+(rE<=0?'à faire maintenant':'dans '+f(rE)+' km'));if(jE!==null&&jE>=3)al.push('Dernier plein il y a '+jE+' jours');
+D.det.forEach(d=>{const e=etat(d);if(e.retard>0)al.push('Retard : '+d.n+', '+e.retard+' paiement(s), '+f(e.montantRetard)+' F');else{const dj=Math.ceil((e.prochain-now)/864e5);if(dj>=0&&dj<=2)al.push('Paiement '+d.n+' dans '+dj+' jour(s)')}});
+if(rV<=300)al.push('Vidange '+(rV<=0?'à faire maintenant':'dans '+f(rV)+' km'));
+if(rE<=300)al.push('Entretien '+(rE<=0?'à faire maintenant':'dans '+f(rE)+' km'));
+if(jE!==null&&jE>=3)al.push('Dernier plein il y a '+jE+' jours');
 const [hh,mm]=D.h.split(':');if(now.getHours()*60+now.getMinutes()>=+hh*60+ +mm)al.push("C'est l'heure du bilan du soir");
 $('#al').style.display=al.length?'block':'none';$('#al').innerHTML=al.join('<br>')}
 draw();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!cur&&
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!cur&&D.auto)menu()});
+if(D.auto)menu();
+</script></body></html>
