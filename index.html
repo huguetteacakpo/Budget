@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Budget</title>
+<style>body{font-family:sans-serif;margin:0;padding:12px;background:#f4f6f8}h2{margin:16px 0 6px}.c{background:#fff;border-radius:10px;padding:10px;margin:6px 0}input,select,button{font-size:16px;padding:8px;margin:3px 0;width:100%;box-sizing:border-box}button{background:#1a7f37;color:#fff;border:0;border-radius:8px}.r{display:flex;justify-content:space-between}#al{background:#ffe9a8;padding:8px;border-radius:8px;display:none}.x{background:#c33;width:auto;padding:2px 8px}</style></head><body>
+<div id="al"></div>
+<h2>Soldes</h2><div id="acc"></div>
+<h2>Nouvelle opération</h2><div class="c">
+<select id="lab"></select><input id="m" type="number" placeholder="Montant">
+<select id="a"></select><small id="hint"></small>
+<button onclick="add()">Enregistrer</button></div>
+<h2>Nouveau libellé</h2><div class="c"><input id="ln" placeholder="Nom">
+<select id="lt"><option value="in">Entrée</option><option value="out">Sortie</option></select>
+<button onclick="addLab()">Ajouter le libellé</button></div>
+<h2>Bilan</h2><div class="c"><select id="p" onchange="draw()"><option value="d">Aujourd'hui</option><option value="w">7 derniers jours</option><option value="m">Ce mois</option></select><div id="bil"></div></div>
+<h2>Opérations</h2><div id="ops"></div>
+<h2>Réglages</h2><div class="c">Commission Gozem %<input id="pct" type="number" onchange="D.pct=+this.value;S()">
+Heure du bilan<input id="h" type="time" onchange="D.h=this.value;S()">
+<button onclick="addRap()">Ajouter un rappel mensuel</button></div>
+<script>
+let D=JSON.parse(localStorage.d||'null')||{acc:{Espèces:0,MTN:0,Moov:0,Banque:0,Gozem:0},lab:[{n:'Course',t:'in',c:1},{n:'Essence',t:'out'},{n:'Nourriture',t:'out'},{n:'Loyer',t:'out'},{n:'Électricité',t:'out'}],ops:[],rap:[{n:'Loyer',j:30},{n:'Électricité',j:28}],h:'22:00',pct:20};
+const $=s=>document.querySelector(s),f=n=>Math.round(n).toLocaleString('fr-FR');
+function S(){localStorage.d=JSON.stringify(D);draw()}
+function add(){const l=D.lab.find(x=>x.n==$('#lab').value),m=+$('#m').value,a=$('#a').value;if(!m)return;
+let dl={},net=m;
+if(l.c){const c=m*D.pct/100;net=m-c;if(a=='Gozem'){dl.Gozem=m-c}else{dl[a]=m;dl.Gozem=-c}}
+else dl[a]=l.t=='in'?m:-m;
+for(const k in dl)D.acc[k]+=dl[k];
+D.ops.unshift({ts:Date.now(),n:l.n,t:l.t,m:net,a,dl});$('#m').value='';S()}
+function del(i){const o=D.ops[i];for(const k in o.dl)D.acc[k]-=o.dl[k];D.ops.splice(i,1);S()}
+function addLab(){const n=$('#ln').value.trim();if(n){D.lab.push({n,t:$('#lt').value});$('#ln').value='';S()}}
+function addRap(){const n=prompt('Nom du rappel');const j=+prompt('Jour du mois (1 à 28)');if(n&&j){D.rap.push({n,j});S()}}
+function setSolde(k){const v=prompt('Solde de '+k,D.acc[k]);if(v!==null&&v!==''){D.acc[k]=+v;S()}}
+function draw(){
+$('#acc').innerHTML=Object.keys(D.acc).map(k=>`<div class="c r" onclick="setSolde('${k}')"><b>${k}</b><span>${f(D.acc[k])} F</span></div>`).join('');
+$('#lab').innerHTML=D.lab.map(l=>`<option>${l.n}</option>`).join('');
+$('#a').innerHTML=Object.keys(D.acc).map(k=>`<option>${k}</option>`).join('');
+$('#hint').textContent="Pour une course : choisissez comment le client a payé (Gozem = paiement par l'appli).";
+$('#pct').value=D.pct;$('#h').value=D.h;
+const now=new Date(),p=$('#p').value,st=p=='d'?new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime():p=='w'?Date.now()-6048e5:new Date(now.getFullYear(),now.getMonth(),1).getTime();
+const L=D.ops.filter(o=>o.ts>=st),e=L.filter(o=>o.t=='in').reduce((s,o)=>s+o.m,0),s=L.filter(o=>o.t=='out').reduce((s,o)=>s+o.m,0);
+$('#bil').innerHTML=`Entrées nettes : <b>${f(e)} F</b><br>Sorties : <b>${f(s)} F</b><br>Résultat : <b>${f(e-s)} F</b>`;
+$('#ops').innerHTML=D.ops.slice(0,30).map((o,i)=>`<div class="c r"><span>${new Date(o.ts).toLocaleDateString('fr-FR')} ${o.n} (${o.a})<br><b>${o.t=='in'?'+':'-'}${f(o.m)} F</b></span><button class="x" onclick="del(${i})">X</button></div>`).join('');
+let al=[];const j=now.getDate();D.rap.forEach(r=>{if(r.j-j>=0&&r.j-j<=3)al.push(r.n+' dans '+(r.j-j)+' jour(s)')});
+const [hh,mm]=D.h.split(':');if(now.getHours()*60+now.getMinutes()>=+hh*60+ +mm)al.push("C'est l'heure du bilan du soir");
+$('#al').style.display=al.length?'block':'none';$('#al').innerHTML=al.join('<br>')}
+draw();
+</script></body></html>
